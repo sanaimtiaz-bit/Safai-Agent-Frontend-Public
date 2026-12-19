@@ -124,7 +124,7 @@ if st.session_state.page == "home":
         if st.button("Track Complaint →", use_container_width=True):
             go_to("tracking")
 
-      with c3:
+         with c3:
         st.markdown("""
         <div class="card">
             <h3>📊 Admin Dashboard</h3>
