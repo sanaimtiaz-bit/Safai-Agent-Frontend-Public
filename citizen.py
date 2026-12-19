@@ -8,63 +8,70 @@ def show_complaint_form():
     st.markdown("""
     <style>
 
-    /* Description Text */
-    textarea {
-        color: #1f2937 !important;
-        background-color: #ffffff !important;
-        caret-color: #1f2937 !important;
-    }
+   
+/* Description Box */
+textarea {
+    color: #1f2937 !important;
+    background-color: #ffffff !important;
+    caret-color: #1f2937 !important;
+    border: 1px solid #16834a !important;
+}
 
-    textarea::placeholder {
-        color: #6b7280 !important;
-        opacity: 1 !important;
-    }
+textarea::placeholder {
+    color: #6b7280 !important;
+    opacity: 1 !important;
+}
 
-    /* Photo Upload Area */
-    [data-testid="stFileUploaderDropzone"] {
-        background-color: #ffffff !important;
-        border: 2px dashed #16834a !important;
-    }
+/* All Form Labels */
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] label,
+[data-testid="stTextArea"] label,
+.stSelectbox label {
+    color: #183b2b !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
 
-    [data-testid="stFileUploaderDropzone"] button {
-        background-color: #16834a !important;
-        color: #ffffff !important;
-        border: none !important;
-        font-size: 16px !important;
-        font-weight: bold !important;
-    }
+/* City and Zone Dropdown */
+[data-baseweb="select"] {
+    color: #ffffff !important;
+}
 
-    [data-testid="stFileUploaderDropzone"] button span {
-        color: #ffffff !important;
-    }
+/* Photo Upload Area */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #ffffff !important;
+    border: 2px dashed #16834a !important;
+}
 
-    [data-testid="stFileUploaderDropzone"] small {
-        color: #333333 !important;
-    }
+/* Upload Button */
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #16834a !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    border: none !important;
+}
 
-    /* Submit Complaint Button */
-    div.stButton > button {
-        width: 100% !important;
-        min-height: 55px !important;
-        background-color: #16834a !important;
-        color: #ffffff !important;
-        font-size: 22px !important;
-        font-weight: 700 !important;
-        border: none !important;
-        border-radius: 12px !important;
-        padding: 12px 20px !important;
-    }
+/* Upload Instructions */
+[data-testid="stFileUploaderDropzone"] small,
+[data-testid="stFileUploaderDropzone"] span {
+    color: #333333 !important;
+    opacity: 1 !important;
+}
 
-    div.stButton > button p {
-        color: #ffffff !important;
-        font-size: 22px !important;
-        font-weight: 700 !important;
-    }
-
-    div.stButton > button:hover {
-        background-color: #116b3b !important;
-        color: #ffffff !important;
-    }
+/* Submit Complaint Button */
+div.stButton > button {
+    width: 100% !important;
+    min-height: 55px !important;
+    background-color: #16834a !important;
+    color: #ffffff !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 12px 20px !important;
+}
 
     </style>
     """, unsafe_allow_html=True)
