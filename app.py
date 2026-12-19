@@ -190,10 +190,43 @@ elif st.session_state.page == "tracking":
 
 
 elif st.session_state.page == "dashboard":
-    st.markdown('<div class="section">📊 Admin Dashboard</div>',
-                unsafe_allow_html=True)
-    st.info("Complaint records and AI analysis will appear after backend integration.")
+
+    st.markdown(
+        '<div class="section">Admin Dashboard</div>',
+        unsafe_allow_html=True
+    )
+
+    st.write(
+        "Monitor cleanliness complaints and review "
+        "community reporting activity."
+    )
+
+    st.markdown("""
+    <div class="card">
+        <h3>Complaint Overview</h3>
+        <p>Summary of cleanliness reports across selected areas.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.write("")
+
     x, y, z = st.columns(3)
+
     x.metric("Total Complaints", "—")
     y.metric("Pending Reports", "—")
     z.metric("Resolved Reports", "—")
+
+    st.write("")
+
+    st.markdown("### Area Monitoring")
+
+    a, b, c = st.columns(3)
+
+    a.metric("Malir", "—")
+    b.metric("Korangi", "—")
+    c.metric("Orangi", "—")
+
+    st.info(
+        "Live complaint statistics and AI analysis "
+        "will be available after backend integration."
+    )
