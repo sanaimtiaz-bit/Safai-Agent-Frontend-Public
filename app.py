@@ -150,12 +150,48 @@ elif st.session_state.page == "complaint":
     st.write("Share details of the cleanliness issue in your area.")
     show_complaint_form()
 
+
 elif st.session_state.page == "tracking":
-    st.markdown('<div class="section">🔎 Track Your Complaint</div>',
-                unsafe_allow_html=True)
-    st.write("Enter your complaint ID.")
-    complaint_id = st.text_input("Complaint ID", placeholder="SAF-0001")
-    st.info("Live complaint tracking will be connected with the backend API.")
+
+    st.markdown(
+        '<div class="section">🔎 Track Your Complaint</div>',
+        unsafe_allow_html=True
+    )
+
+    st.write(
+        "Enter your complaint ID to check the progress "
+        "of your cleanliness report."
+    )
+
+    st.markdown("""
+    <div class="card">
+        <h3>📋 Complaint Status Checker</h3>
+        <p>Track your reported cleanliness issue easily.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.write("")
+
+    complaint_id = st.text_input(
+        "Enter Complaint ID",
+        placeholder="Example: SAF-0001"
+    )
+
+    if st.button(
+        "🔎 Track Complaint",
+        use_container_width=True
+    ):
+
+        if not complaint_id.strip():
+            st.error("Please enter your Complaint ID.")
+
+        else:
+            st.warning(
+                "Complaint tracking is waiting for backend "
+                "integration. Your complaint records will "
+                "appear here once the API is connected."
+            )
+
 
 elif st.session_state.page == "dashboard":
     st.markdown('<div class="section">📊 Admin Dashboard</div>',
