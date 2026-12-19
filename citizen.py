@@ -6,25 +6,21 @@ def show_complaint_form():
 
     st.markdown("""
     <style>
-    textarea {
-        color: #1f2937 !important;
-        background-color: white !important;
-    }
+  /* Photo Upload Box */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #ffffff !important;
+    border: 2px dashed #16834a !important;
+}
 
-    [data-testid="stWidgetLabel"] p {
-        color: #183b2b !important;
-        font-weight: 600 !important;
-    }
+[data-testid="stFileUploaderDropzone"] * {
+    color: #183b2b !important;
+}
 
-    div.stButton > button {
-        width: 100%;
-        min-height: 50px;
-        background-color: #16834a;
-        color: white;
-        font-size: 18px;
-        font-weight: 700;
-        border-radius: 12px;
-    }
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #16834a !important;
+    color: #ffffff !important;
+    border: none !important;
+}
     </style>
     """, unsafe_allow_html=True)
 
