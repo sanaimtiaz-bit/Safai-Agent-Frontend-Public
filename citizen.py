@@ -3,37 +3,12 @@ import streamlit as st
 
 
 def show_complaint_form():
-    
+
+    # Custom CSS Styling
     st.markdown("""
-    
-/* Fix Photo Upload Area */
-[data-testid="stFileUploaderDropzone"] {
-    background-color: #ffffff !important;
-    border: 2px dashed #16834a !important;
-}
-
-/* Upload Button */
-[data-testid="stFileUploaderDropzone"] button {
-    background-color: #16834a !important;
-    color: #ffffff !important;
-    border: none !important;
-    font-size: 16px !important;
-    font-weight: bold !important;
-}
-
-/* Upload Button Text */
-[data-testid="stFileUploaderDropzone"] button span {
-    color: #ffffff !important;
-}
-
-/* Upload Instructions */
-[data-testid="stFileUploaderDropzone"] small,
-[data-testid="stFileUploaderDropzone"] span {
-    color: #333333 !important;
-}
-
     <style>
-    /* Description text */
+
+    /* Description Text */
     textarea {
         color: #1f2937 !important;
         background-color: #ffffff !important;
@@ -45,25 +20,58 @@ def show_complaint_form():
         opacity: 1 !important;
     }
 
-    /* Text area container */
-    div[data-baseweb="textarea"] {
+    /* Photo Upload Area */
+    [data-testid="stFileUploaderDropzone"] {
         background-color: #ffffff !important;
+        border: 2px dashed #16834a !important;
     }
 
-    /* Photo uploader icon */
-    [data-testid="stFileUploader"] svg {
-        color: #16834a !important;
-        fill: #16834a !important;
+    [data-testid="stFileUploaderDropzone"] button {
+        background-color: #16834a !important;
+        color: #ffffff !important;
+        border: none !important;
+        font-size: 16px !important;
+        font-weight: bold !important;
     }
 
-    [data-testid="stFileUploader"] {
-        color: #1f2937 !important;
+    [data-testid="stFileUploaderDropzone"] button span {
+        color: #ffffff !important;
     }
+
+    [data-testid="stFileUploaderDropzone"] small {
+        color: #333333 !important;
+    }
+
+    /* Submit Complaint Button */
+    div.stButton > button {
+        width: 100% !important;
+        min-height: 55px !important;
+        background-color: #16834a !important;
+        color: #ffffff !important;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 12px 20px !important;
+    }
+
+    div.stButton > button p {
+        color: #ffffff !important;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+    }
+
+    div.stButton > button:hover {
+        background-color: #116b3b !important;
+        color: #ffffff !important;
+    }
+
     </style>
     """, unsafe_allow_html=True)
 
-
+    # Page Heading
     st.title("📝 Submit a Complaint")
+
     st.write(
         "Report a cleanliness issue in your area "
         "and help make Pakistan cleaner."
@@ -91,8 +99,7 @@ def show_complaint_form():
 
     image = st.file_uploader(
         "Upload a picture of the garbage or dirty area",
-        type=["jpg", "jpeg", "png"],
-        help="Supported formats: JPG, JPEG, PNG"
+        type=["jpg", "jpeg", "png"]
     )
 
     if image is not None:
@@ -109,18 +116,15 @@ def show_complaint_form():
 
     description = st.text_area(
         "Write details about the cleanliness issue",
-        placeholder=(
-            "Example: Garbage has not been collected "
-            "from this area for several days..."
-        ),
+        placeholder="Describe the cleanliness problem...",
         height=130
     )
 
     st.divider()
 
-    # Submit Complaint
+    # Submit Button
     if st.button(
-        "🚀 Submit Complaint",
+        "Submit Complaint",
         use_container_width=True
     ):
 
@@ -131,13 +135,15 @@ def show_complaint_form():
             st.error("Please upload a photo first.")
 
         elif not description.strip():
-            st.error("Please describe the cleanliness problem.")
+            st.error("Please describe the problem.")
 
         else:
-            st.success("Complaint details received successfully!")
+            st.success(
+                "Complaint details received successfully!"
+            )
 
             st.info(
                 f"City: {city}\n\n"
                 f"Zone: {zone}\n\n"
-                "Your complaint form is ready for backend integration."
+                "Ready for backend integration."
             )
