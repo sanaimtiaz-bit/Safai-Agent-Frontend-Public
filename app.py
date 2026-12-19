@@ -154,7 +154,7 @@ elif st.session_state.page == "complaint":
 elif st.session_state.page == "tracking":
 
     st.markdown(
-        '<div class="section">🔎 Track Your Complaint</div>',
+        '<div class="section">Track Your Complaint</div>',
         unsafe_allow_html=True
     )
 
@@ -165,7 +165,7 @@ elif st.session_state.page == "tracking":
 
     st.markdown("""
     <div class="card">
-        <h3>📋 Complaint Status Checker</h3>
+        <h3>Complaint Status Checker</h3>
         <p>Track your reported cleanliness issue easily.</p>
     </div>
     """, unsafe_allow_html=True)
@@ -177,19 +177,15 @@ elif st.session_state.page == "tracking":
         placeholder="Example: SAF-0001"
     )
 
-    if st.button(
-        "🔎 Track Complaint",
-        use_container_width=True
-    ):
+    if st.button("Track Complaint", use_container_width=True):
 
         if not complaint_id.strip():
             st.error("Please enter your Complaint ID.")
 
         else:
             st.warning(
-                "Complaint tracking is waiting for backend "
-                "integration. Your complaint records will "
-                "appear here once the API is connected."
+                "Complaint tracking will be available "
+                "after backend integration."
             )
 
 
