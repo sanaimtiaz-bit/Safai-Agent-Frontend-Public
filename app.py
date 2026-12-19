@@ -44,13 +44,11 @@ div.stButton>button:hover {
     background:#e5f6ec;border-color:#239568;
 }
 .footer {
-    text-align:center;color:#789087;
+    text-align:center;
+    color:#789087;
     border-top:1px solid #dcebe2;
-    margin-top:40px;padding-top:20px;
-    .footer {
-    text-align:center;color:#789087;
-    border-top:1px solid #dcebe2;
-    margin-top:40px;padding-top:20px;
+    margin-top:40px;
+    padding-top:20px;
 }
 
 /* Dashboard metric visibility */
@@ -66,9 +64,6 @@ div.stButton>button:hover {
 
 [data-testid="stMetricDelta"] {
     color: #426b58 !important;
-}
-
-</style>
 }
 </style>
 """, unsafe_allow_html=True)
