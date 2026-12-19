@@ -5,6 +5,33 @@ import streamlit as st
 def show_complaint_form():
     
     st.markdown("""
+    
+/* Fix Photo Upload Area */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #ffffff !important;
+    border: 2px dashed #16834a !important;
+}
+
+/* Upload Button */
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #16834a !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+}
+
+/* Upload Button Text */
+[data-testid="stFileUploaderDropzone"] button span {
+    color: #ffffff !important;
+}
+
+/* Upload Instructions */
+[data-testid="stFileUploaderDropzone"] small,
+[data-testid="stFileUploaderDropzone"] span {
+    color: #333333 !important;
+}
+
     <style>
     /* Description text */
     textarea {
