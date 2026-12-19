@@ -215,7 +215,7 @@ elif st.session_state.page == "tracking":
                 st.error("Complaint not found. Please check your ID.")
 
 
-elif st.session_state.page == "dashboard":
+
 
 elif st.session_state.page == "dashboard":
 
