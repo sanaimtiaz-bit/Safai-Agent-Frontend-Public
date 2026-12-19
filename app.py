@@ -169,7 +169,14 @@ elif st.session_state.page == "admin_login":
     )
 
     st.write("Sign in to access the Safai Agent Admin Dashboard.")
-
+st.markdown("""
+<style>
+[data-testid="stWidgetLabel"] p {
+    color: #17352c !important;
+    font-weight: 600 !important;
+}
+</style>
+""", unsafe_allow_html=True)
     email = st.text_input("Admin Email", placeholder="Enter your email")
 
     password = st.text_input(
