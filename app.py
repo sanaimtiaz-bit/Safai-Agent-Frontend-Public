@@ -175,10 +175,7 @@ elif st.session_state.page == "tracking":
         unsafe_allow_html=True
     )
 
-    st.write(
-        "Enter your complaint ID to check the progress "
-        "of your cleanliness report."
-    )
+    st.write("Enter your Complaint ID to check its current status.")
 
     st.markdown("""
     <div class="card">
@@ -186,8 +183,6 @@ elif st.session_state.page == "tracking":
         <p>Track your reported cleanliness issue easily.</p>
     </div>
     """, unsafe_allow_html=True)
-
-    st.write("")
 
     complaint_id = st.text_input(
         "Enter Complaint ID",
@@ -200,11 +195,27 @@ elif st.session_state.page == "tracking":
             st.error("Please enter your Complaint ID.")
 
         else:
-            st.warning(
-                "Complaint tracking will be available "
-                "after backend integration."
-            )
+            complaints = st.session_state.get("complaints", [])
+            found = None
 
+            for complaint in complaints:
+                if complaint["id"] == complaint_id.strip().upper():
+                    found = complaint
+                    break
+
+            if found:
+                st.success("Complaint found!")
+                st.write(f"**Complaint ID:** {found['id']}")
+                st.write(f"**City:** {found['city']}")
+                st.write(f"**Zone:** {found['zone']}")
+                st.write(f"**Description:** {found['description']}")
+                st.write(f"**Status:** {found['status']}")
+
+            else:
+                st.error("Complaint not found. Please check your ID.")
+
+
+elif st.session_state.page == "dashboard":
 
 elif st.session_state.page == "dashboard":
 
