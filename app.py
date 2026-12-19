@@ -159,7 +159,28 @@ if st.session_state.page == "home":
         <br>Some features are under development.
     </div>
     """, unsafe_allow_html=True)
+elif st.session_state.page == "admin_login":
 
+    st.markdown(
+        '<div class="section">Admin Sign In</div>',
+        unsafe_allow_html=True
+    )
+
+    st.write("Sign in to access the Safai Agent Admin Dashboard.")
+
+    email = st.text_input("Admin Email", placeholder="Enter your email")
+
+    password = st.text_input(
+        "Password",
+        type="password",
+        placeholder="Enter your password"
+    )
+
+    if st.button("Sign In", use_container_width=True):
+        if not email.strip() or not password:
+            st.error("Please enter your email and password.")
+        else:
+            st.info("Authentication will be connected with the backend.")
 elif st.session_state.page == "complaint":
     st.markdown('<div class="section">📝 Submit a Complaint</div>',
                 unsafe_allow_html=True)
