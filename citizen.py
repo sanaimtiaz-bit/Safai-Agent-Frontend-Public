@@ -3,6 +3,38 @@ import streamlit as st
 
 
 def show_complaint_form():
+    
+    st.markdown("""
+    <style>
+    /* Description text */
+    textarea {
+        color: #1f2937 !important;
+        background-color: #ffffff !important;
+        caret-color: #1f2937 !important;
+    }
+
+    textarea::placeholder {
+        color: #6b7280 !important;
+        opacity: 1 !important;
+    }
+
+    /* Text area container */
+    div[data-baseweb="textarea"] {
+        background-color: #ffffff !important;
+    }
+
+    /* Photo uploader icon */
+    [data-testid="stFileUploader"] svg {
+        color: #16834a !important;
+        fill: #16834a !important;
+    }
+
+    [data-testid="stFileUploader"] {
+        color: #1f2937 !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
 
     st.title("📝 Submit a Complaint")
     st.write(
