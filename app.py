@@ -124,7 +124,7 @@ if st.session_state.page == "home":
         if st.button("Track Complaint →", use_container_width=True):
             go_to("tracking")
 
-    with c3:
+      with c3:
         st.markdown("""
         <div class="card">
             <h3>📊 Admin Dashboard</h3>
@@ -132,8 +132,10 @@ if st.session_state.page == "home":
             management activities.</p>
         </div>
         """, unsafe_allow_html=True)
-       if st.button("Open Dashboard →", use_container_width=True):
-    go_to("admin_login")
+
+        if st.button("Open Dashboard →", use_container_width=True):
+            go_to("admin_login")
+
     st.markdown('<div class="section">How Safai Agent Works</div>',
                 unsafe_allow_html=True)
 
