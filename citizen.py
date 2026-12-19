@@ -6,29 +6,19 @@ def show_complaint_form():
 
     st.markdown("""
     <style>
-/* Description Box */
-textarea {
-    color: #1f2937 !important;
+[data-testid="stFileUploaderDropzone"] {
     background-color: #ffffff !important;
-    caret-color: #1f2937 !important;
-    border: 1px solid #16834a !important;
+    border: 2px dashed #16834a !important;
 }
 
-textarea::placeholder {
-    color: #6b7280 !important;
-    opacity: 1 !important;
-}
-
-/* Form Labels and Instructions */
-[data-testid="stWidgetLabel"] p,
-[data-testid="stWidgetLabel"] label,
-[data-testid="stTextArea"] label,
-.stSelectbox label {
+[data-testid="stFileUploaderDropzone"] * {
     color: #183b2b !important;
-    font-size: 16px !important;
-    font-weight: 600 !important;
-    opacity: 1 !important;
+}
 
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #16834a !important;
+    color: #ffffff !important;
+    border: none !important;
 }
     </style>
     """, unsafe_allow_html=True)
