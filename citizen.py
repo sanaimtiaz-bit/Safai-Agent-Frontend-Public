@@ -1,29 +1,84 @@
 
 import streamlit as st
 
+
 def show_complaint_form():
 
     st.title("📝 Submit a Complaint")
+    st.write(
+        "Report a cleanliness issue in your area "
+        "and help make Pakistan cleaner."
+    )
 
-    st.write("Report a cleanliness issue in your area.")
+    st.divider()
 
-    st.subheader("Upload a Photo")
+    # Location Details
+    st.subheader("📍 Location Details")
+
+    city = st.selectbox(
+        "Select City",
+        ["Karachi"]
+    )
+
+    zone = st.selectbox(
+        "Select Zone",
+        ["Select Zone", "Malir", "Korangi", "Orangi"]
+    )
+
+    st.divider()
+
+    # Photo Upload
+    st.subheader("📸 Upload a Photo")
 
     image = st.file_uploader(
-        "Choose a garbage or dirty area photo",
-        type=["jpg", "jpeg", "png"]
+        "Upload a picture of the garbage or dirty area",
+        type=["jpg", "jpeg", "png"],
+        help="Supported formats: JPG, JPEG, PNG"
     )
 
-    st.subheader("Describe the Problem")
+    if image is not None:
+        st.image(
+            image,
+            caption="Uploaded Complaint Photo",
+            use_container_width=True
+        )
+
+    st.divider()
+
+    # Problem Description
+    st.subheader("📝 Describe the Problem")
 
     description = st.text_area(
-        "Write details about the cleanliness issue"
+        "Write details about the cleanliness issue",
+        placeholder=(
+            "Example: Garbage has not been collected "
+            "from this area for several days..."
+        ),
+        height=130
     )
 
-    if st.button("Submit Complaint"):
+    st.divider()
 
-        if image is None:
+    # Submit Complaint
+    if st.button(
+        "🚀 Submit Complaint",
+        use_container_width=True
+    ):
+
+        if zone == "Select Zone":
+            st.error("Please select your zone.")
+
+        elif image is None:
             st.error("Please upload a photo first.")
 
+        elif not description.strip():
+            st.error("Please describe the cleanliness problem.")
+
         else:
-            st.success("Complaint details received!")
+            st.success("Complaint details received successfully!")
+
+            st.info(
+                f"City: {city}\n\n"
+                f"Zone: {zone}\n\n"
+                "Your complaint form is ready for backend integration."
+            )
