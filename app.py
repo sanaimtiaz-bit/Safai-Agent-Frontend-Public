@@ -181,11 +181,14 @@ elif st.session_state.page == "admin_login":
 
     email = st.text_input("Admin Email", placeholder="Enter your email")
 
-    password = st.text_input(
-        "Password",
-        type="password",
-        placeholder="Enter your password"
-    )
+    show_password = st.checkbox("Show password")
+
+password = st.text_input(
+    "Password",
+    type="default" if show_password else "password",
+    placeholder="Enter your password"
+)
+    
 
     if st.button("Sign In", use_container_width=True):
         if not email.strip() or not password:
