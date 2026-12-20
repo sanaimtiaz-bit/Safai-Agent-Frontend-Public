@@ -273,13 +273,24 @@ elif st.session_state.page == "dashboard":
     """, unsafe_allow_html=True)
 
     st.write("")
+    complaints = st.session_state.get("complaints", [])
 
+    total_complaints = len(complaints)
+
+    pending_complaints = sum(
+        1 for complaint in complaints
+        if complaint["status"].lower() == "pending"
+    )
+
+    resolved_complaints = sum(
+        1 for complaint in complaints
+        if complaint["status"].lower() == "resolved"
+    )
     x, y, z = st.columns(3)
 
-    x.metric("Total Complaints", "—")
-    y.metric("Pending Reports", "—")
-    z.metric("Resolved Reports", "—")
-
+    x.metric("Total Complaints", total_complaints)
+    y.metric("Pending Reports", pending_complaints)
+    z.metric("Resolved Reports", resolved_complaints)
     st.write("")
 
     st.markdown("### Area Monitoring")
