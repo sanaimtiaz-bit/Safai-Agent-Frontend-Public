@@ -161,6 +161,7 @@ if st.session_state.page == "home":
         <br>Some features are under development.
     </div>
     """, unsafe_allow_html=True)
+
 elif st.session_state.page == "admin_login":
 
     st.markdown(
@@ -183,18 +184,19 @@ elif st.session_state.page == "admin_login":
 
     show_password = st.checkbox("Show password")
 
-password = st.text_input(
-    "Password",
-    type="default" if show_password else "password",
-    placeholder="Enter your password"
-)
-    
+    password = st.text_input(
+        "Password",
+        type="default" if show_password else "password",
+        placeholder="Enter your password"
+    )
 
     if st.button("Sign In", use_container_width=True):
         if not email.strip() or not password:
             st.error("Please enter your email and password.")
         else:
             st.info("Authentication will be connected with the backend.")
+
+
 elif st.session_state.page == "complaint":
     st.markdown('<div class="section">📝 Submit a Complaint</div>',
                 unsafe_allow_html=True)
